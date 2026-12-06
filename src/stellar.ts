@@ -26,7 +26,7 @@ export async function payRequest(request: PaymentRequest, payer: string): Promis
     .setTimeout(180)
     .build();
 
-  const signed = await signTransaction(transaction.toXDR(), { network: "TESTNET", address: payer });
+  const signed = await signTransaction(transaction.toXDR(), { networkPassphrase: Networks.TESTNET, address: payer });
   if (signed.error) throw new Error(signed.error.message);
   if (!signed.signedTxXdr) throw new Error("Wallet did not return a signed transaction.");
   const signedTransaction = TransactionBuilder.fromXDR(signed.signedTxXdr, Networks.TESTNET);
