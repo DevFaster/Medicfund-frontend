@@ -35,15 +35,24 @@ The current API stores requests in memory. Request creation and receipt recordin
 
 ```sh
 npm install
-Copy-Item .env.example .env
+cp .env.example .env
 npm run dev
 ```
 
-Vite serves the app at `http://localhost:5173`. In a second terminal, start the backend from its own repository. Configure the frontend API URL in `.env`:
+Vite serves the app at `http://localhost:5173`. In a second terminal, clone and start the backend repository:
+
+```sh
+git clone https://github.com/DevFaster/Medicfund-backend.git
+cd Medicfund-backend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Set the frontend API and Horizon URLs in the frontend `.env`:
 
 ```dotenv
 VITE_API_BASE_URL=http://localhost:4000
-VITE_STELLAR_NETWORK=testnet
 VITE_STELLAR_HORIZON_URL=https://horizon-testnet.stellar.org
 ```
 
@@ -56,6 +65,8 @@ VITE_STELLAR_HORIZON_URL=https://horizon-testnet.stellar.org
 | `npm run dev` | Run the local Vite development server. |
 | `npm run typecheck` | Type-check the frontend. |
 | `npm run build` | Type-check and create the production bundle in `dist/`. |
+
+There is no automated frontend test runner configured yet. The typecheck and production build commands are the available local validation steps.
 
 ## Design and safety boundaries
 
