@@ -4,6 +4,15 @@ MedicFund is a privacy-conscious healthcare payment prototype built on Stellar. 
 
 > **Status: Testnet prototype.** This app is not a healthcare provider, insurer, escrow service, or production payment product. Do not send real funds or enter patient information.
 
+## Live deployment
+
+- **Web app:** [medicfund.vercel.app](https://medicfund.vercel.app)
+- **Backend API:** [medicfund-backend.onrender.com](https://medicfund-backend.onrender.com)
+- **Backend health:** [Check API health](https://medicfund-backend.onrender.com/health)
+- **Soroban registry:** [View the MedicFund contract on Stellar Testnet](https://stellar.expert/explorer/testnet/contract/CCJFO5SBPLF56YKFDWWVWCQVW4TP5TV7KBTCEEDJ3CBTTOWSZVTTSZGF)
+
+These are Testnet prototype deployments. The API uses in-memory request storage, and contract reads are currently read-only.
+
 ## What this repository contains
 
 - React 18, TypeScript, and Vite single-page application.
