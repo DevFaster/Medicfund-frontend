@@ -11,7 +11,7 @@ MedicFund is a privacy-conscious healthcare payment prototype built on Stellar. 
 - Request, payment-verification, and registry-status API client.
 - Responsive workspace, request list, payment dialog, and shareable request page.
 
-The application has its own `package.json` and dependency set. It does not use a root or shared JavaScript package manifest. The API and Soroban contract are maintained in separate repositories: `Medicarebackend` and `Medicarcontract`.
+The application has its own `package.json` and dependency set. It does not use a root or shared JavaScript package manifest. The API and Soroban contract are maintained in separate repositories: [`Medicfund-backend`](https://github.com/DevFaster/Medicfund-backend) and [`Medicfund-contract`](https://github.com/DevFaster/Medicfund-contract).
 
 ## User flow
 
@@ -29,7 +29,7 @@ The current API stores requests in memory. Request creation and receipt recordin
 - Node.js 20 or newer and npm.
 - A modern browser.
 - A Stellar browser wallet that supports the Varial SDK integration.
-- The `Medicarebackend` API running locally or deployed to a reachable HTTPS URL.
+- The `Medicfund-backend` API running locally or deployed to a reachable HTTPS URL.
 
 ## Run locally
 
@@ -70,8 +70,8 @@ VITE_STELLAR_HORIZON_URL=https://horizon-testnet.stellar.org
 ## Project documents
 
 - [Frontend implementation plan](docs/implementation-plan.md)
-- [Backend API documentation](https://github.com/DevFaster/Medicarebackend/blob/main/docs/api.md)
-- [Soroban contract and deployment](https://github.com/DevFaster/Medicarcontract/blob/main/README.md)
+- [Backend API documentation](https://github.com/DevFaster/Medicfund-backend/blob/main/docs/api.md)
+- [Soroban contract and deployment](https://github.com/DevFaster/Medicfund-contract/blob/main/README.md)
 - [Security reporting](SECURITY.md)
 - [Contribution guide](CONTRIBUTING.md)
 
