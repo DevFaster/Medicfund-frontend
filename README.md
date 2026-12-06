@@ -1,27 +1,80 @@
-# Medicarefronted
+# MedicFund Web App
 
-MedicFund’s responsive web application for creating and reviewing care payment requests. It connects to `Medicarebackend`, uses a non-custodial Stellar browser wallet for Testnet payments, and waits for Horizon verification before marking an API request as paid. Sample rows are illustrative and cannot be paid.
+MedicFund is a privacy-conscious healthcare payment prototype built on Stellar. This repository contains the standalone React and TypeScript web application. It lets a care coordinator publish a limited payment request, share its reference, and lets a sponsor review and pay a provider directly using a Stellar browser wallet.
+
+> **Status: Testnet prototype.** This app is not a healthcare provider, insurer, escrow service, or production payment product. Do not send real funds or enter patient information.
+
+## What this repository contains
+
+- React 18, TypeScript, and Vite single-page application.
+- Stellar Testnet payment construction and signing through `@stellar/varial-sdk` and `@stellar/stellar-sdk`.
+- Request, payment-verification, and registry-status API client.
+- Responsive workspace, request list, payment dialog, and shareable request page.
+
+The application has its own `package.json` and dependency set. It does not use a root or shared JavaScript package manifest. The API and Soroban contract are maintained in separate repositories: `Medicarebackend` and `Medicarcontract`.
+
+## User flow
+
+1. A coordinator enters a provider wallet, amount, asset, due date, and non-identifying expense description.
+2. The app sends the request to the backend and receives a short reference.
+3. A sponsor reviews the request and connects a browser wallet.
+4. The wallet signs a direct Testnet payment to the provider with the request reference in the transaction memo.
+5. The backend independently checks the transaction on Horizon before the UI shows the request as paid.
+6. The payment dialog reads request and receipt records from the deployed Soroban registry when backend registry configuration is available.
+
+The current API stores requests in memory. Request creation and receipt recording are not currently written to the Soroban contract; the registry lookup is read-only. See the backend and contract READMEs for those trust boundaries.
+
+## Requirements
+
+- Node.js 20 or newer and npm.
+- A modern browser.
+- A Stellar browser wallet that supports the Varial SDK integration.
+- The `Medicarebackend` API running locally or deployed to a reachable HTTPS URL.
 
 ## Run locally
 
 ```sh
 npm install
+Copy-Item .env.example .env
 npm run dev
 ```
 
-Run the backend in a second terminal from the `Medicarebackend` repository. The frontend displays illustrative sample rows until API requests exist; only API-created requests can be paid.
+Vite serves the app at `http://localhost:5173`. In a second terminal, start the backend from its own repository. Configure the frontend API URL in `.env`:
 
-Copy `.env.example` to `.env` to configure the API and Testnet Horizon URL. Install the Stellar Varial browser wallet to connect and sign a payment. The app never requests a seed phrase. Never enter a patient name or medical record.
+```dotenv
+VITE_API_BASE_URL=http://localhost:4000
+VITE_STELLAR_NETWORK=testnet
+VITE_STELLAR_HORIZON_URL=https://horizon-testnet.stellar.org
+```
 
-The wallet integration follows Stellar's current [`@stellar/varial-sdk` browser integration](https://github.com/stellar/freighter-developer-docs/blob/main/extension/signing.md), the current SDK continuation from Freighter's browser API.
+`VITE_` variables are public and are embedded in the browser bundle. Never put a secret key, token, or private API credential in this file. The wallet signs transactions; the app must never ask for a seed phrase or secret key.
 
-## Current limits
+## Commands
 
-- Request storage in the backend is in memory and resets when the API restarts.
-- Sample rows are local examples; create an API request with a real provider address before paying.
-- Contract receipt registration and a public receipt page are not wired in yet.
-- Testnet only; no real funds should be used.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Run the local Vite development server. |
+| `npm run typecheck` | Type-check the frontend. |
+| `npm run build` | Type-check and create the production bundle in `dist/`. |
+
+## Design and safety boundaries
+
+- Payments go directly from the sponsor to the listed provider wallet. MedicFund does not custody funds.
+- The browser constructs the payment and wallet-signing request. The backend receives only the transaction hash and request ID for verification.
+- The API currently uses in-memory storage; its records reset when the process restarts.
+- The backend verifies Testnet transaction success, memo reference, destination, asset, and amount using Horizon.
+- The Soroban registry lookup is read-only. A displayed registry request is not proof that a medical provider or bill was verified.
+- Never include names, diagnoses, records, insurance data, or other health information in request fields, transaction memos, URLs, logs, or on-chain data.
+- Confirm the provider address, asset, amount, and network in the wallet before signing.
+
+## Project documents
+
+- [Frontend implementation plan](docs/implementation-plan.md)
+- [Backend API documentation](https://github.com/DevFaster/Medicarebackend/blob/main/docs/api.md)
+- [Soroban contract and deployment](https://github.com/DevFaster/Medicarcontract/blob/main/README.md)
+- [Security reporting](SECURITY.md)
+- [Contribution guide](CONTRIBUTING.md)
 
 ## License
 
-MIT.
+MIT. See [LICENSE](LICENSE).

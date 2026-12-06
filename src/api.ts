@@ -14,6 +14,8 @@ export type PaymentRequest = {
   transactionHash?: string;
 };
 
+export type RegistryRecord = { configured: boolean; contractId: string; network: "testnet"; request: unknown | null; receipt: unknown | null };
+
 const base = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000";
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
@@ -29,6 +31,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   listRequests: () => call<{ requests: PaymentRequest[] }>("/api/requests"),
   getRequestByReference: (reference: string) => call<{ request: PaymentRequest }>(`/api/requests/reference/${encodeURIComponent(reference)}`),
+  getRegistryRecord: (reference: string) => call<RegistryRecord>(`/api/registry/requests/${encodeURIComponent(reference)}`),
   createRequest: (request: Omit<PaymentRequest, "id" | "reference" | "status" | "createdAt">) =>
     call<{ request: PaymentRequest }>("/api/requests", { method: "POST", body: JSON.stringify(request) }),
   verifyPayment: (requestId: string, transactionHash: string) =>

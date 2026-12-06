@@ -1,8 +1,11 @@
 {
-  "name": "medicarefronted",
+  "name": "medicfund-frontend",
+  "description": "Standalone React and TypeScript web application for the MedicFund Stellar Testnet prototype",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
+  "engines": { "node": ">=20" },
   "scripts": { "dev": "vite --host 0.0.0.0", "build": "tsc -b && vite build", "typecheck": "tsc -b --pretty false" },
   "dependencies": { "@stellar/varial-sdk": "^7.0.0", "@stellar/stellar-sdk": "^13.3.0", "lucide-react": "^0.468.0", "react": "^18.3.1", "react-dom": "^18.3.1" },
   "devDependencies": { "@types/react": "^18.3.18", "@types/react-dom": "^18.3.5", "@vitejs/plugin-react": "^4.3.4", "typescript": "^5.7.3", "vite": "^6.0.7" }
