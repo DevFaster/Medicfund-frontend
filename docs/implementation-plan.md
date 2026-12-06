@@ -6,15 +6,15 @@ Help care providers share limited medical-expense payment requests so sponsors c
 
 ## Stages
 
-1. **Foundation:** independent frontend repository, responsive dashboard, local demo requests, privacy guidance, and Testnet status indicators.
-2. **Payment workflow:** connect a supported Stellar wallet, sign an exact payment with an opaque request reference, submit transaction hash for backend verification, and show receipt only after verification.
-3. **API integration:** replace local demo state with `Medicarebackend` request and receipt endpoints.
+1. **Foundation (done):** independent frontend repository, responsive dashboard, sample rows, privacy guidance, and Testnet status indicators.
+2. **Payment workflow (initial implementation):** connect the Stellar wallet, sign an exact Testnet payment with an opaque request reference, submit transaction hash for backend verification, and update status only after verification.
+3. **API integration (initial implementation):** create and list request records through `Medicarebackend`; sample rows remain read-only.
 4. **Contract integration:** display registry-backed request/receipt state from `Medicarcontract` after the contract is deployed and reviewed.
 5. **Maintainer readiness:** document setup, issues, contributor workflow, screenshots, network configuration, and current limitations.
 
 ## Current UI behavior
 
-The dashboard and request creation form are local-only. The “Preview demo payment” action only changes local browser state and sends no transaction. Wallet integration and API calls are pending. This is disclosed in the UI.
+Sample dashboard rows are local-only and cannot be paid. Newly created requests are saved through `Medicarebackend`; their payments use the browser wallet and server-side Horizon verification. The backend currently stores records in memory.
 
 ## Safety boundaries
 
