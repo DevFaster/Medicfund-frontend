@@ -8,7 +8,7 @@ Help care providers share limited medical-expense payment requests so sponsors c
 
 1. **Foundation (done):** independent frontend repository, responsive dashboard, sample rows, privacy guidance, and Testnet status indicators.
 2. **Payment workflow (initial implementation):** connect the Stellar wallet, sign an exact Testnet payment with an opaque request reference, submit transaction hash for backend verification, and update status only after verification.
-3. **API integration (initial implementation):** create and list request records through `Medicarebackend`; sample rows remain read-only.
+3. **API integration (initial implementation):** create, list, and retrieve public payment requests through `Medicarebackend`; sample rows remain read-only.
 4. **Contract integration:** display registry-backed request/receipt state from `Medicarcontract` after the contract is deployed and reviewed.
 5. **Maintainer readiness:** document setup, issues, contributor workflow, screenshots, network configuration, and current limitations.
 
